@@ -1,0 +1,12 @@
+# dados dos fechamentos: nunca publicar
+*.csv
+*.xlsx
+*.lock
+*.tmp
+
+# arquivos gerados
+*.exe
+*.spec
+build/
+dist/
+__pycache__/
