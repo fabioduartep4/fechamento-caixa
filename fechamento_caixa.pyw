@@ -160,6 +160,7 @@ class Calculadora(tk.LabelFrame):
         self.visor.bind("<Key>", self.digitou)
         self.visor.bind("<Return>", self.igual)
         self.visor.bind("<KP_Enter>", self.igual)
+        self.visor.bind("<space>", self.espaco)
         self.visor.bind("<Escape>", lambda _: self.tecla("C"))
         self.lbl_resultado = tk.Label(self, font=("Segoe UI", 13, "bold"), anchor="e")
         self.lbl_resultado.grid(row=1, column=0, columnspan=4, sticky="ew", pady=6)
@@ -191,7 +192,7 @@ class Calculadora(tk.LabelFrame):
         if not c or not c.isprintable():
             self.pronto = False  # setas, apagar etc. editam o resultado
             return None
-        if c in "0123456789.,+-*/":
+        if c in "0123456789.,+-*/=":
             self.tecla(c.replace("*", "×").replace("/", "÷"))
         return "break"
 
@@ -223,6 +224,17 @@ class Calculadora(tk.LabelFrame):
             self.pronto = True
         self.visor.focus()
         self.visor.icursor("end")
+        return "break"
+
+    def espaco(self, _evento=None):
+        """Espaço manda o resultado para o campo; Enter e '=' só fazem a conta."""
+        v = self.valor()
+        if v is None:
+            self.igual()
+        elif v < 0:
+            self.lbl_resultado.config(text="Valor negativo")
+        else:
+            self.usar()
         return "break"
 
     def usar(self):

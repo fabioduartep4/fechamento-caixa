@@ -24,7 +24,7 @@ O total apurado é comparado com o total vendido no sistema, e o resultado apare
 - **Pix fora da maquininha:** o Pix feito na maquininha entra junto com o cartão.
 - **Recebimentos de fiado:** dívida antiga paga hoje. O dinheiro entrou, mas não é venda de hoje, por isso é descontado.
 
-Há também uma calculadora que envia o resultado direto para o campo escolhido.
+Há também uma calculadora: Enter faz a conta e a barra de espaço envia o resultado para o campo indicado em "Usar em".
 
 ## Dois caixas na mesma planilha
 
